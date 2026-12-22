@@ -1,0 +1,42 @@
+
+#define SWITCH_A 2
+#define SWITCH_B 3
+#define LED 13
+
+void setup()
+{
+  pinMode(SWITCH_A, INPUT_PULLUP);
+  pinMode(SWITCH_B, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+
+  Serial.begin(9600);
+
+  Serial.println("DIGITAL ACCESS CONTROL SYSTEM");
+}
+
+void loop()
+{
+  int A = !digitalRead(SWITCH_A);
+  int B = !digitalRead(SWITCH_B);
+
+  int Y = A && B;
+
+  digitalWrite(LED, Y);
+
+  Serial.print("A = ");
+  Serial.print(A);
+
+  Serial.print(" B = ");
+  Serial.print(B);
+
+  if (Y == 1)
+  {
+    Serial.println(" ACCESS GRANTED");
+  }
+  else
+  {
+    Serial.println(" ACCESS DENIED");
+  }
+
+  delay(500);
+}

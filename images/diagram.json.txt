@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "prajupoorna",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -48.6, "attrs": {} },
+    { "type": "wokwi-dip-switch-8", "id": "sw1", "top": -51.3, "left": 222.3, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 44.4, "left": 282.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 120,
+      "left": 277.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "sw1:1b", "uno:GND.1", "green", [ "v29.1", "h-163.2" ] ],
+    [ "sw1:2b", "uno:GND.1", "green", [ "v-9.3", "h-172.8" ] ],
+    [ "sw1:1a", "uno:2", "green", [ "v0", "h-38.4" ] ],
+    [ "sw1:2a", "uno:3", "green", [ "v9.6", "h-28.8", "v-19.2", "h-28.8" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "uno:13", "green", [ "h0" ] ],
+    [ "led1:C", "uno:GND.2", "green", [ "v134.4", "h-172.4" ] ]
+  ],
+  "dependencies": {}
+}
